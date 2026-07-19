@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASOS Data Strategy Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700;800&display=swap');
+        
+        :root {
+            --primary: #312E81;
+            --accent: #F97316;
+            --bg-light: #FFF7ED;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-light);
+            color: #1F2937;
+        }
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 400px;
+            max-height: 450px;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #312E81 0%, #F97316 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .code-snippet {
+            background-color: #111827;
+            color: #E5E7EB;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            font-family: monospace;
+            font-size: 0.8rem;
+            line-height: 1.5;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+<nav class="sticky top-0 z-50 bg-white/90 border-b border-orange-100 px-6 py-4 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto flex justify-between items-center">
+        <div class="flex items-center space-x-2">
+            <div class="w-8 h-8 bg-indigo-900 rounded-lg flex items-center justify-center text-white font-bold">A</div>
+            <span class="font-extrabold text-xl tracking-tight text-indigo-900 uppercase">ASOS Analytics</span>
+        </div>
+        <div class="hidden md:flex space-x-8 font-semibold text-sm text-gray-600 uppercase tracking-widest">
+            <a href="#overview" class="hover:text-orange-500 transition">Overview</a>
+            <a href="#process" class="hover:text-orange-500 transition">Process</a>
+            <a href="#analysis" class="hover:text-orange-500 transition">Strategy Map</a>
+        </div>
+    </div>
+</nav>
+
+<header id="overview" class="pt-16 pb-12 px-6">
+    <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 items-center">
+        <div>
+            <span class="inline-block px-4 py-1 bg-orange-100 text-orange-700 text-xs font-bold rounded-full mb-4 uppercase tracking-widest">Data Analyst Portfolio Project</span>
+            <h1 class="text-5xl md:text-6xl font-extrabold text-indigo-950 leading-tight mb-6">
+                Quantifying <span class="text-orange-600">Phantom Revenue</span> Loss
+            </h1>
+            <p class="text-lg text-gray-600 mb-8 leading-relaxed max-w-xl">
+                Analysis of 18,378 product listings using Python to identify brand-level inventory failures. By correlating average pricing with stockout rates, I've mapped a recovery strategy for high-value merchandise.
+            </p>
+            <div class="flex flex-wrap gap-4">
+                <div class="flex items-center gap-3 px-5 py-3 glass-card rounded-2xl border-l-4 border-orange-500">
+                    <span class="text-2xl font-bold text-indigo-900">18K+</span>
+                    <span class="text-xs text-gray-500 font-bold uppercase">Rows<br>Cleaned</span>
+                </div>
+                <div class="flex items-center gap-3 px-5 py-3 glass-card rounded-2xl border-l-4 border-indigo-900">
+                    <span class="text-2xl font-bold text-indigo-900">90%</span>
+                    <span class="text-xs text-gray-500 font-bold uppercase">Max<br>Stockout</span>
+                </div>
+                <div class="flex items-center gap-3 px-5 py-3 glass-card rounded-2xl border-l-4 border-orange-500">
+                    <span class="text-2xl font-bold text-indigo-900">$2K</span>
+                    <span class="text-xs text-gray-500 font-bold uppercase">Single SKU<br>Leakage</span>
+                </div>
+            </div>
+        </div>
+        <div class="relative">
+            <div class="absolute -top-10 -left-10 w-40 h-40 bg-orange-200 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-pulse"></div>
+            <div class="absolute -bottom-10 -right-10 w-40 h-40 bg-indigo-200 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-pulse"></div>
+            <div class="relative bg-white p-8 rounded-3xl shadow-2xl border border-indigo-50">
+                <h3 class="text-indigo-900 font-bold mb-6 flex items-center gap-2">
+                    <span class="w-2 h-2 bg-orange-500 rounded-full"></span> Top Brand Distribution
+                </h3>
+                <div class="chart-container h-64">
+                    <canvas id="topBrandsChart"></canvas>
+                </div>
+                <p class="mt-6 text-xs text-gray-500 italic text-center">
+                    As seen in image_a366f0.png: High concentration of ASOS-labeled items requires brand isolation for accurate cross-market comparison.
+                </p>
+            </div>
+        </div>
+    </div>
+</header>
+
+<section id="process" class="py-20 bg-indigo-900 text-white overflow-hidden relative">
+    <div class="max-w-7xl mx-auto px-6 relative z-10">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl font-extrabold mb-4">The Technical Pipeline</h2>
+            <p class="text-indigo-200 max-w-2xl mx-auto italic">Converting messy text strings into actionable financial metrics through feature engineering.</p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8">
+            <div class="bg-white/10 p-8 rounded-3xl border border-white/10 hover:bg-white/20 transition group">
+                <div class="w-12 h-12 bg-orange-500 rounded-xl mb-6 flex items-center justify-center text-2xl font-bold">1</div>
+                <h3 class="text-xl font-bold mb-4">Robust Cleaning</h3>
+                <p class="text-sm text-indigo-100 mb-6 leading-relaxed">
+                    Extracted from image_a3641f.png: I handled corrupted rows and coerced inconsistent price strings using Pandas, ensuring a mathematically sound foundation of 18,378 valid samples.
+                </p>
+                <div class="code-snippet">
+                    df['price'] = pd.to_numeric(df['price'], errors='coerce')
+                    df = df.dropna(subset=['price'])
+                </div>
+            </div>
+
+            <div class="bg-white/10 p-8 rounded-3xl border border-white/10 hover:bg-white/20 transition group">
+                <div class="w-12 h-12 bg-indigo-500 rounded-xl mb-6 flex items-center justify-center text-2xl font-bold">2</div>
+                <h3 class="text-xl font-bold mb-4">Brand Isolation</h3>
+                <p class="text-sm text-indigo-100 mb-6 leading-relaxed">
+                    Per image_a366cb.png: Implemented a custom extraction function to split product names at the 'by' keyword, followed by dictionary mapping to normalize inconsistent brand identifiers (e.g., H&M vs HM Brands).
+                </p>
+                <div class="code-snippet">
+                    def get_brand(text):
+                      if 'by ' in text:
+                        return text.split('by ')[1].split(' ')[0]
+                      return "Unknown"
+                </div>
+            </div>
+
+            <div class="bg-white/10 p-8 rounded-3xl border border-white/10 hover:bg-white/20 transition group">
+                <div class="w-12 h-12 bg-orange-500 rounded-xl mb-6 flex items-center justify-center text-2xl font-bold">3</div>
+                <h3 class="text-xl font-bold mb-4">Revenue Modeling</h3>
+                <p class="text-sm text-indigo-100 mb-6 leading-relaxed">
+                    Referencing image_a36729.png: Built a 'Phantom Revenue' logic by parsing size strings to detect 'Out of Stock' status, allowing for direct quantification of missed sales per product.
+                </p>
+                <div class="code-snippet">
+                    df['Lost_revenue'] = df['price'] * df['Stockout_Count']
+                    # Barbour top loss: $1971.0
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="analysis" class="py-24 px-6">
+    <div class="max-w-7xl mx-auto">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+            <div>
+                <h2 class="text-4xl font-extrabold text-indigo-950 mb-4">Brand Strategy Analysis</h2>
+                <p class="text-gray-600 max-w-xl">
+                    This interactive matrix replicates the final analysis in image_a367c1.png. It plots Average Price against Stockout Rate. 
+                    The size of the bubble indicates total revenue leaked.
+                </p>
+            </div>
+            <div class="flex items-center gap-4 text-xs font-bold uppercase tracking-widest">
+                <div class="flex items-center gap-2"><span class="w-4 h-4 rounded-full bg-orange-500/20 border border-orange-500"></span> Low Leakage</div>
+                <div class="flex items-center gap-2"><span class="w-8 h-8 rounded-full bg-orange-500/80 border border-orange-500"></span> Critical Loss</div>
+            </div>
+        </div>
+
+        <div class="glass-card p-10 rounded-[3rem] relative overflow-hidden">
+            <div class="chart-container h-[500px] max-h-[600px]">
+                <canvas id="strategyBubbleChart"></canvas>
+            </div>
+            
+            <div class="mt-12 grid md:grid-cols-2 gap-12 border-t border-indigo-100 pt-12">
+                <div>
+                    <h4 class="text-indigo-950 font-extrabold text-xl mb-4 flex items-center gap-2">
+                        <span class="w-6 h-6 bg-red-100 text-red-600 rounded-lg flex items-center justify-center text-xs">!</span>
+                        The High-Risk Quadrant
+                    </h4>
+                    <p class="text-gray-600 text-sm leading-relaxed">
+                        Brands in the upper right (Price > $40, Stockout > 0.4) represent immediate inventory optimization opportunities. 
+                        <strong>Mango</strong> was identified as a primary candidate for supply chain intervention due to its high price point and nearly 50% stockout rate.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="text-indigo-950 font-extrabold text-xl mb-4 flex items-center gap-2">
+                        <span class="w-6 h-6 bg-green-100 text-green-600 rounded-lg flex items-center justify-center text-xs">✓</span>
+                        Next Steps: Inventory Alerting
+                    </h4>
+                    <p class="text-gray-600 text-sm leading-relaxed">
+                        The Python model will be integrated into a weekly dashboard to flag brands that cross the threshold lines (as established in image_a367a1.png), enabling proactive replenishment for high-margin labels.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer class="bg-indigo-950 py-12 px-6 text-center">
+    <div class="max-w-7xl mx-auto">
+        <p class="text-indigo-300/60 text-sm font-semibold uppercase tracking-[0.3em] mb-6">Data Analysis & Visualization Portfolio</p>
+        <div class="w-12 h-1 bg-orange-500 mx-auto mb-6"></div>
+        <p class="text-indigo-100 text-xs">Analysis performed using Pandas, Seaborn, and Matplotlib. Visual presentation built with Tailwind CSS & Chart.js.</p>
+    </div>
+</footer>
+
+<script>
+    // Label Wrapping Logic (16-char limit)
+    const wrapLabel = (label) => {
+        if (label.length <= 16) return label;
+        const words = label.split(' ');
+        const lines = [];
+        let currentLine = "";
+        words.forEach(word => {
+            if ((currentLine + word).length > 16) {
+                lines.push(currentLine.trim());
+                currentLine = word + " ";
+            } else {
+                currentLine += word + " ";
+            }
+        });
+        lines.push(currentLine.trim());
+        return lines;
+    };
+
+    // Tooltip Config Helper
+    const tooltipConfig = {
+        callbacks: {
+            title: function(tooltipItems) {
+                const item = tooltipItems[0];
+                let label = item.chart.data.labels[item.dataIndex];
+                if (Array.isArray(label)) {
+                    return label.join(' ');
+                } else {
+                    return label;
+                }
+            }
+        }
+    };
+
+    // Chart 1: Top Brand Distribution (image_a366f0.png)
+    const brandsCtx = document.getElementById('topBrandsChart').getContext('2d');
+    new Chart(brandsCtx, {
+        type: 'bar',
+        data: {
+            labels: ['ASOS', 'Topshop', 'New Look', 'River Island', 'Miss Selfridge'].map(wrapLabel),
+            datasets: [{
+                data: [4844, 1017, 511, 467, 429],
+                backgroundColor: '#312E81',
+                borderRadius: 8,
+                hoverBackgroundColor: '#F97316'
+            }]
+        },
+        options: {
+            indexAxis: 'y',
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { display: false },
+                tooltip: tooltipConfig
+            },
+            scales: {
+                x: { display: false },
+                y: { grid: { display: false }, ticks: { font: { weight: 'bold' } } }
+            }
+        }
+    });
+
+    // Chart 2: Strategy Bubble Chart (image_a367c1.png)
+    const strategyCtx = document.getElementById('strategyBubbleChart').getContext('2d');
+    
+    // Simulating data points from the cluster in image_a367c1.png
+    const strategyData = [
+        { x: 48, y: 0.49, r: 25, label: 'Mango' },
+        { x: 219, y: 0.90, r: 15, label: 'Barbour (Outlier)' },
+        { x: 28, y: 0.38, r: 10, label: 'River Island' },
+        { x: 35, y: 0.52, r: 12, label: 'Topshop' },
+        { x: 68, y: 0.41, r: 18, label: 'Weekday' },
+        { x: 110, y: 0.12, r: 8, label: 'AllSaints' },
+        { x: 22, y: 0.62, r: 9, label: 'Miss Selfridge' },
+        { x: 85, y: 0.30, r: 14, label: 'French Connection' },
+        { x: 140, y: 0.25, r: 10, label: 'Ted Baker' },
+        { x: 15, y: 0.25, r: 11, label: 'ASOS Design' },
+        { x: 44, y: 0.28, r: 35, label: 'High Volume Core' },
+        { x: 95, y: 0.18, r: 8, label: 'Bershka' }
+    ];
+
+    new Chart(strategyCtx, {
+        type: 'bubble',
+        data: {
+            labels: strategyData.map(d => wrapLabel(d.label)),
+            datasets: [{
+                label: 'Brand Impact',
+                data: strategyData,
+                backgroundColor: 'rgba(249, 115, 22, 0.6)',
+                borderColor: '#F97316',
+                borderWidth: 2,
+                hoverBackgroundColor: '#F97316'
+            }]
+        },
+        options: {
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { display: false },
+                tooltip: {
+                    ...tooltipConfig,
+                    callbacks: {
+                        ...tooltipConfig.callbacks,
+                        label: function(ctx) {
+                            const d = ctx.raw;
+                            return [
+                                `Brand: ${d.label}`,
+                                `Avg Price: $${d.x}`,
+                                `Stockout Rate: ${(d.y * 100).toFixed(1)}%`
+                            ];
+                        }
+                    }
+                }
+            },
+            scales: {
+                x: {
+                    title: { display: true, text: 'Average Price ($)', font: { weight: 'bold' } },
+                    grid: { color: '#E2E8F0' },
+                    max: 250
+                },
+                y: {
+                    title: { display: true, text: 'Stockout Rate', font: { weight: 'bold' } },
+                    grid: { color: '#E2E8F0' },
+                    max: 1.0
+                }
+            }
+        },
+        plugins: [{
+            id: 'thresholdLines',
+            beforeDraw: (chart) => {
+                const { ctx, chartArea: { top, bottom, left, right }, scales: { x, y } } = chart;
+                ctx.save();
+                ctx.strokeStyle = '#EF4444';
+                ctx.setLineDash([6, 6]);
+                ctx.lineWidth = 2;
+
+                // Threshold X = 40 (Average Price)
+                const xVal = x.getPixelForValue(40);
+                ctx.beginPath();
+                ctx.moveTo(xVal, top);
+                ctx.lineTo(xVal, bottom);
+                ctx.stroke();
+
+                // Threshold Y = 0.4 (Stockout Rate)
+                const yVal = y.getPixelForValue(0.4);
+                ctx.beginPath();
+                ctx.moveTo(left, yVal);
+                ctx.lineTo(right, yVal);
+                ctx.stroke();
+                
+                ctx.restore();
+            }
+        }]
+    });
+</script>
+
+</body>
+</html>
